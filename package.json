@@ -1,5 +1,5 @@
 {
-  "name": "rabbit-tax-web",
+  "name": "smart-proxy-web",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -18,7 +18,12 @@
     "@angular/platform-browser": "~13.2.0",
     "@angular/platform-browser-dynamic": "~13.2.0",
     "@angular/router": "~13.2.0",
+    "@cecon-pub/envelope": "^1.0.1",
+    "bootstrap": "^5.1.3",
+    "jquery": "^3.6.0",
+    "popper.js": "^1.16.1",
     "rxjs": "~7.5.0",
+    "sweetalert2": "^11.4.5",
     "tslib": "^2.3.0",
     "zone.js": "~0.11.4"
   },

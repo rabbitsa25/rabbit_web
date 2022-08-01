@@ -3,7 +3,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "./",
-    "outDir": "./dist/out-tsc",
+    "outDir": "./..//rabbit-tax-app/public",
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "noImplicitOverride": true,
