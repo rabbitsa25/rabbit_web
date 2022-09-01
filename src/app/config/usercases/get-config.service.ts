@@ -9,6 +9,6 @@ export class GetConfigService {
         private readonly httpClient: HttpClient,
     ) { }
     execute(){
-        return this.httpClient.get<IEnvelope<IConfig>>('http://localhost:8088/config');        
+        return this.httpClient.get<IEnvelope<IConfig>>('http://localhost:8089/config');
     }
 }

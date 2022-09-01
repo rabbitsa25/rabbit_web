@@ -9,6 +9,6 @@ export class SetConfigService {
         private readonly httpClient: HttpClient,
     ) { }
     execute(config: IConfig) {
-        return this.httpClient.post<IEnvelope<IConfig>>('http://localhost:8088/config', config);
+        return this.httpClient.post<IEnvelope<IConfig>>('http://localhost:8089/config', config);
     }
 }
