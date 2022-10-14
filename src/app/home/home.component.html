@@ -1,4 +1,28 @@
-<div class="container mb-5">
+<!-- <div class="container mb-5">
   <div class="mt-5" style="margin: 0 auto; width: 500px;">
-    <img src="assets/logo.png" alt="Generic placeholder image" style="width: 300px;">
+    <img src="assets/logo.png" alt="Generic placeholder image" style="width: 150px;">
+</div> -->
+
+<div class="card" style="width: 18rem;">
+  <img src="assets/logo.png" class="card-img-top" alt="logo">
+  <div class="card-body">
+    <h5 class="card-title">Controle</h5>
+    <ul class="list-group" *ngIf="resumes.length">
+      <li class="list-group-item">
+        <div class="ms-2 me-auto">
+          <div class="fw-bold">Sim</div>
+          {{totalS | currency:'R$ '}}
+        </div>
+        <span class="badge bg-primary rounded-pill">{{percentS}}%</span>
+      </li>
+      <li class="list-group-item">
+        <div class="ms-2 me-auto">
+          <div class="fw-bold">Não</div>
+          {{totalN | currency:'R$ '}}
+        </div>
+        <span class="badge bg-primary rounded-pill">{{percentN}}%</span>
+      </li>
+    </ul>
+    <button class="btn btn-primary" (click)="toogleToast();">Atualizar</button>
+  </div>
 </div>

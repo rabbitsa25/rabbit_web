@@ -12,28 +12,34 @@
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="nserieSAT" class="col-sm-2 col-form-label">SAT Serial</label>
+            <label for="nserieSAT" class="col-sm-2 col-form-label">S@T Serial</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="nserieSAT" class="ml-2 form-control" id="nserieSAT" placeholder="">
+              <input type="text" formControlName="nserieSAT" class="ml-2 form-control" id="nserieSAT" placeholder="S@T Serial (Não informar em caso de NFCe)">
             </div>
           </div>
           <div class="mb-3 row">
             <label for="signAC" class="col-sm-2 col-form-label">Assinatura S@T</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="signAC" class="ml-2 form-control" id="signAC" placeholder="">
+              <input type="text" formControlName="signAC" class="ml-2 form-control" id="signAC" placeholder="Assinatura S@T (Não informar em caso de NFCe)">
             </div>
           </div>
           <div class="mb-3 row">
             <label for="cnpj" class="col-sm-2 col-form-label">CNPJ (sem pontuação)</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="cnpj" class="ml-2 form-control" id="cnpj" placeholder="">
+              <input type="text" formControlName="cnpj" class="ml-2 form-control" id="cnpj" placeholder="Informe o CNPJ do emitente (sem pontuação)">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label for="ie" class="col-sm-2 col-form-label">IE (sem pontuação)</label>
+            <div class="col-sm-10">
+              <input type="text" formControlName="ie" class="ml-2 form-control" id="ie" placeholder="Informea IE do emitente (sem pontuação)">
             </div>
           </div>
           <div class="mb-3 row">
             <label for="regimeTributario" class="col-sm-2 col-form-label">regimeTributario</label>
             <div class="col-sm-10">
               <input type="text" formControlName="regimeTributario" class="ml-2 form-control" id="regimeTributario"
-                placeholder="1 - Simples Nacional | 3 - Regime Normal">
+                placeholder="1 - Simples Nacional | 2 - Simples Nacional | 3 - Regime Normal">
             </div>
           </div>
           <div class="mb-3 row">
@@ -46,7 +52,7 @@
             <label for="zipcode" class="col-sm-2 col-form-label">CEP</label>
             <div class="col-sm-10">
               <input type="text" formControlName="zipcode" class="ml-2 form-control" id="zipcode"
-                placeholder="00000-000">
+                placeholder="Informe o CEP sem pontuação">
             </div>
           </div>
           <div class="mb-3 row">
@@ -73,28 +79,35 @@
             <label for="addressNeiborhood" class="col-sm-2 col-form-label">Bairro</label>
             <div class="col-sm-10">
               <input type="text" formControlName="addressNeiborhood" class="ml-2 form-control" id="addressNeiborhood"
-                placeholder="">
+                placeholder="Bairro do Emitente">
             </div>
           </div>
           <div class="mb-3 row">
             <label for="addressCity" class="col-sm-2 col-form-label">Cidade</label>
             <div class="col-sm-10">
               <input type="text" formControlName="addressCity" class="ml-2 form-control" id="addressCity"
-                placeholder="">
+                placeholder="Cidade do Emitente">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label for="addressCityCode" class="col-sm-2 col-form-label">Código da Cidade</label>
+            <div class="col-sm-10">
+              <input type="text" formControlName="addressCityCode" class="ml-2 form-control" id="addressCityCode"
+                placeholder="Código IBGE do município">
             </div>
           </div>
           <div class="mb-3 row">
             <label for="addressState" class="col-sm-2 col-form-label">Estado</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="addressState" class="ml-2 form-control" id="addressState" placeholder="SP">
+              <input type="text" formControlName="addressState" class="ml-2 form-control" id="addressState" placeholder="UF">
             </div>
           </div>
           <div class="mb-3 row">
             <label for="codeUf" class="col-sm-2 col-form-label">Código da UF</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="codeUf" class="ml-2 form-control" id="codeUf" placeholder="35">
+              <input type="text" formControlName="codeUf" class="ml-2 form-control" id="codeUf" placeholder="Código IBGE da UF ">
             </div>
-          </div>          
+          </div>
           <div class="mb-3 row">
             <label for="onlyMoney" class="col-sm-2 col-form-label">Controlar apenas Dinheiro?</label>
             <div class="col-sm-10">

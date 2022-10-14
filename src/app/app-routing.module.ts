@@ -5,6 +5,7 @@ import { SharedModule } from '../shared/shared.module';
 import { ConfigComponent } from './config/config.component';
 import { ConfigModule } from './config/config.module';
 import { HomeComponent } from './home/home.component';
+import { HomeModule } from './home/home.module';
 
 const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -17,7 +18,8 @@ const routes: Routes = [
         RouterModule.forRoot(routes),
         CommonModule,
         SharedModule,
-        ConfigModule
+        ConfigModule,
+        HomeModule,
     ],
     exports: [RouterModule]
 })
