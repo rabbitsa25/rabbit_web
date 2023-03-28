@@ -18,6 +18,12 @@
             </div>
           </div>
           <div class="mb-3 row">
+            <label for="numeroCaixa" class="col-sm-2 col-form-label">Nº Caixa</label>
+            <div class="col-sm-10">
+              <input type="text" formControlName="numeroCaixa" class="ml-2 form-control" id="numeroCaixa" placeholder="Nº Caixa (Não informar em caso de NFCe)">
+            </div>
+          </div>
+          <div class="mb-3 row">
             <label for="signAC" class="col-sm-2 col-form-label">Assinatura S@T</label>
             <div class="col-sm-10">
               <input type="text" formControlName="signAC" class="ml-2 form-control" id="signAC" placeholder="Assinatura S@T (Não informar em caso de NFCe)">
@@ -112,6 +118,12 @@
             <label for="onlyMoney" class="col-sm-2 col-form-label">Controlar apenas Dinheiro?</label>
             <div class="col-sm-10">
               <input type="checkbox" formControlName="onlyMoney" class="ml-2 form-check-input" id="onlyMoney">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label for="onlyMoney" class="col-sm-2 col-form-label">Ignorar Cpf ou Cnpj?</label>
+            <div class="col-sm-10">
+              <input type="checkbox" formControlName="ignoreCpf" class="ml-2 form-check-input" id="ignoreCpf">
             </div>
           </div>
           <div class="mb-3 row">
