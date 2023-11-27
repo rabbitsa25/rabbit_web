@@ -10,6 +10,6 @@ export class GetResumeService {
         private readonly httpClient: HttpClient,
     ) { }
     execute(){
-        return this.httpClient.get<IEnvelopeArray<IResume>>(`${environment.apiUrl}/resumes`);
+        return this.httpClient.get<IEnvelopeArray<IResume>>(`${window.location.origin}/resumes`);
     }
 }

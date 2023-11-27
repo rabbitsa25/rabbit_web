@@ -24,6 +24,9 @@ export class ConfigComponent implements OnInit, OnDestroy {
     private readonly setConfigService: SetConfigService
   ) {
     this.frmGroup = this.fb.group({
+      modelo: new UntypedFormControl('59', [
+        Validators.required,
+      ]),
       flowBaseUrl: new UntypedFormControl('http://localhost:8089', [
         Validators.required,
         Validators.pattern('^(http|https)://.*'),
@@ -78,6 +81,16 @@ export class ConfigComponent implements OnInit, OnDestroy {
         Validators.max(100),
       ]),
       onlyMoney: new UntypedFormControl(0, [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(1),
+      ]),
+      emitirL: new UntypedFormControl(0, [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(1),
+      ]),
+      errorAsSuccess: new UntypedFormControl(0, [
         Validators.required,
         Validators.min(0),
         Validators.max(1),

@@ -5,6 +5,13 @@
         <div class="card-body">
           <h5 class="card-title">Configurações</h5>
           <div class="mb-3 row">
+            <label for="modelo" class="col-sm-2 col-form-label">MODELO</label>
+            <div class="col-sm-10">
+              <input type="text" formControlName="modelo" class="ml-2 form-control" id="modelo" autofocus
+                placeholder="59">
+            </div>
+          </div>
+          <div class="mb-3 row">
             <label for="flowBaseUrl" class="col-sm-2 col-form-label">API</label>
             <div class="col-sm-10">
               <input type="text" formControlName="flowBaseUrl" class="ml-2 form-control" id="flowBaseUrl" autofocus
@@ -115,15 +122,27 @@
             </div>
           </div>
           <div class="mb-3 row">
+            <label for="errorAsSuccess" class="col-sm-2 col-form-label">Considerar ERRO 500 como sucesso?</label>
+            <div class="col-sm-10">
+              <input type="checkbox" formControlName="errorAsSuccess" class="ml-2 form-check-input" id="errorAsSuccess">
+            </div>
+          </div>
+          <div class="mb-3 row">
             <label for="onlyMoney" class="col-sm-2 col-form-label">Controlar apenas Dinheiro?</label>
             <div class="col-sm-10">
               <input type="checkbox" formControlName="onlyMoney" class="ml-2 form-check-input" id="onlyMoney">
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="onlyMoney" class="col-sm-2 col-form-label">Ignorar Cpf ou Cnpj?</label>
+            <label for="ignoreCpf" class="col-sm-2 col-form-label">Ignorar Cpf ou Cnpj?</label>
             <div class="col-sm-10">
               <input type="checkbox" formControlName="ignoreCpf" class="ml-2 form-check-input" id="ignoreCpf">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label for="emitirL" class="col-sm-2 col-form-label">Emitir Litro?</label>
+            <div class="col-sm-10">
+              <input type="checkbox" formControlName="emitirL" class="ml-2 form-check-input" id="emitirL">
             </div>
           </div>
           <div class="mb-3 row">
