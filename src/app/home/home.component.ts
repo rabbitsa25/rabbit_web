@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import * as _ from 'lodash';
+import _ from 'lodash-es';
 import { Subscription } from 'rxjs';
 import { ConfigService } from './../config/config.service';
 import { IConfig } from './../config/interfaces/i-config';
@@ -53,10 +53,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   public get totalS() {
-    return _.sumBy(this.resumes, (x) => x.amountS);
+    return _.sumBy(this.resumes, (x: any) => x.amountS);
   }
   get totalN() {
-    return _.sumBy(this.resumes, (x) => x.amountN);
+    return _.sumBy(this.resumes, (x: any) => x.amountN);
   }
   get percentS() {
     var total = this.totalS + this.totalN;

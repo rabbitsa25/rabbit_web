@@ -1,0 +1,142 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="d-flex mb-4">
+        <h2 class="mr-3">Gerenciamento de Produtos</h2>
+        <div style="width: 20px"></div>
+        <button
+          type="button"
+          class="btn btn-primary"
+          style="height: 40px"
+          (click)="reload()"
+        >
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+
+      <!-- Formulário de Entrada de Produtos -->
+      <form [formGroup]="productForm" (ngSubmit)="createProduct()">
+        <div class="row mb-3">
+          <div class="col-md-2">
+            <label for="code" class="form-label">Código</label>
+            <input
+              type="text"
+              class="form-control"
+              id="code"
+              formControlName="code"
+              required
+            />
+          </div>
+          <div class="col-md-4">
+            <label for="name" class="form-label">Nome</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              formControlName="name"
+              required
+            />
+          </div>
+          <div class="col-md-2">
+            <label for="balance" class="form-label">Saldo</label>
+            <input
+              type="number"
+              class="form-control"
+              id="balance"
+              formControlName="balance"
+              required
+            />
+          </div>
+          <div class="col-md-2">
+            <label for="active" class="form-label">Ativo</label>
+            <select
+              class="form-select"
+              id="active"
+              formControlName="active"
+              required
+            >
+              <option [ngValue]="1">Sim</option>
+              <option [ngValue]="0">Não</option>
+            </select>
+          </div>
+          <div class="col-md-2 align-self-end">
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="productForm.invalid"
+            >
+              Adicionar Produto
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabela de Produtos -->
+  <div class="row mt-4">
+    <div class="col-md-12">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Saldo</th>
+            <th>Ativo</th>
+            <th>Data de Criação</th>
+            <th class="text-end">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td>{{ product.id }}</td>
+            <td>{{ product.code }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.balance.toFixed(3) || 0 }}</td>
+            <td>{{ product.active ? "Sim" : "Não" }}</td>
+            <td>{{ product.createdAt }}</td>
+            <td class="d-flex justify-content-end">
+              <input
+                type="text"
+                style="text-align: right"
+                id="fuelQuantity"
+                mask="separator.3"
+                [(ngModel)]="qtd[product.id]"
+                thousandSeparator="."
+                decimalMarker=","
+                placeholder="0,000"
+              />
+              <div class="input-group-append">
+                <button
+                  class="btn btn-sm btn-success"
+                  (click)="incrementBalance(product.id, qtd[product.id])"
+                >
+                  +
+                </button>
+                <button
+                  class="btn btn-sm btn-secondary"
+                  (click)="decrementBalance(product.id, qtd[product.id])"
+                >
+                  -
+                </button>
+              </div>
+              <button
+                class="btn btn-sm btn-warning"
+                (click)="editProduct(product)"
+              >
+                Editar
+              </button>
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteProduct(product.id)"
+              >
+                Excluir
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

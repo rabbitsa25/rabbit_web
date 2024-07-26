@@ -8,6 +8,10 @@ import {
 import { Subscription } from 'rxjs/internal/Subscription';
 import { ConfigService } from './config.service';
 import { SetConfigService } from './usercases/set-config.service';
+import Swal from 'sweetalert2';
+import { catchError, map } from 'rxjs/operators';
+import { of } from 'rxjs';
+import { CnpjService } from './usercases/cnpj.service';
 
 @Component({
   selector: 'app-config',
@@ -21,12 +25,11 @@ export class ConfigComponent implements OnInit, OnDestroy {
   constructor(
     private readonly fb: UntypedFormBuilder,
     private readonly configService: ConfigService,
-    private readonly setConfigService: SetConfigService
+    private readonly setConfigService: SetConfigService,
+    private readonly cnpjService: CnpjService
   ) {
     this.frmGroup = this.fb.group({
-      modelo: new UntypedFormControl('59', [
-        Validators.required,
-      ]),
+      modelo: new UntypedFormControl('59', [Validators.required]),
       flowBaseUrl: new UntypedFormControl('http://localhost:8089', [
         Validators.required,
         Validators.pattern('^(http|https)://.*'),
@@ -35,10 +38,9 @@ export class ConfigComponent implements OnInit, OnDestroy {
         Validators.required,
         Validators.pattern('^[0-9]{3}$'),
       ]),
-      numeroCaixa: new UntypedFormControl('1', [
-        Validators.pattern('^[0-9]$'),
-      ]),
+      numeroCaixa: new UntypedFormControl('1', [Validators.pattern('^[0-9]$')]),
       signAC: new UntypedFormControl('', [Validators.required]),
+      fone: new UntypedFormControl('', []),
       name: new UntypedFormControl('', [Validators.required]),
       regimeTributario: new UntypedFormControl('', [Validators.required]),
       cnpj: new UntypedFormControl('', [Validators.required]),
@@ -90,6 +92,11 @@ export class ConfigComponent implements OnInit, OnDestroy {
         Validators.min(0),
         Validators.max(1),
       ]),
+      controleEstoque: new UntypedFormControl(0, [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(1),
+      ]),
       errorAsSuccess: new UntypedFormControl(0, [
         Validators.required,
         Validators.min(0),
@@ -123,13 +130,66 @@ export class ConfigComponent implements OnInit, OnDestroy {
     body.tipoAmbiente = '1';
     this.setConfigService.execute(body).subscribe({
       next: (data) => {
-        // this.configService.config.next(data.item);
+        this.configService.config.next(data.item);
+        Swal.fire({
+          icon: 'success',
+          title: 'Sucesso',
+          text: 'As configurações foram salvas com sucesso!',
+          showConfirmButton: true,
+          timer: 2000,
+        });
+      },
+      error: (err) => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Erro',
+          text: 'Ocorreu um erro ao salvar as configurações. Por favor, tente novamente.',
+          showConfirmButton: true,
+        });
+        console.error('Erro ao salvar configurações:', err);
       },
     });
   }
   ngOnDestroy(): void {
     if (this.sub) {
       this.sub.unsubscribe();
+    }
+  }
+
+  consultarCNPJ() {
+    const cnpj = this.frmGroup.get('cnpj')?.value;
+    if (cnpj) {
+      this.cnpjService.consultarCNPJ(cnpj).subscribe({
+        next: (data) => {
+          this.frmGroup.patchValue({
+            name: data.nome,
+            zipcode: data.cep?.replace(/\D/g, ''),
+            addressName: data.logradouro?.toUpperCase(),
+            addressNumber: data.numero,
+            addressCpl: data.complemento?.toUpperCase() || data.viacep?.complemento?.toUpperCase(),
+            addressNeiborhood: data.viacep?.bairro?.toUpperCase() || data.bairro?.toUpperCase(),
+            addressCity: data.viacep?.localidade?.toUpperCase() || data.municipio?.toUpperCase(),
+            addressCityCode: data.viacep?.ibge,
+            addressState: data.viacep?.uf?.toUpperCase() || data.uf?.toUpperCase(),
+            codeUf: data.viacep?.ibge?.substring(0, 2)
+          });
+          Swal.fire({
+            icon: 'success',
+            title: 'Sucesso',
+            text: 'CNPJ consultado com sucesso!',
+            showConfirmButton: true,
+            timer: 2000,
+          });
+        },
+        error: (err) => {
+          Swal.fire({
+            icon: 'error',
+            title: 'Erro',
+            text: `Ocorreu um erro ao consultar o CNPJ. Por favor, tente novamente. ${err.message}`,
+            showConfirmButton: true,
+          });
+        },
+      });
     }
   }
 }

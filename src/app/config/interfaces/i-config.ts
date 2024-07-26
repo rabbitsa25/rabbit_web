@@ -11,4 +11,5 @@ export interface IConfig {
     addressNeiborhood: string;
     addressState: string;
     emitirLitro: number;
+    controleEstoque: number;
 }

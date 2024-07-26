@@ -7,153 +7,365 @@
           <div class="mb-3 row">
             <label for="modelo" class="col-sm-2 col-form-label">MODELO</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="modelo" class="ml-2 form-control" id="modelo" autofocus
-                placeholder="59">
+              <input
+                type="text"
+                formControlName="modelo"
+                class="ml-2 form-control"
+                id="modelo"
+                autofocus
+                placeholder="59"
+              />
             </div>
           </div>
           <div class="mb-3 row">
             <label for="flowBaseUrl" class="col-sm-2 col-form-label">API</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="flowBaseUrl" class="ml-2 form-control" id="flowBaseUrl" autofocus
-                placeholder="HTTP://">
+              <input
+                type="text"
+                formControlName="flowBaseUrl"
+                class="ml-2 form-control"
+                id="flowBaseUrl"
+                autofocus
+                placeholder="HTTP://"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="nserieSAT" class="col-sm-2 col-form-label">S@T Serial</label>
+            <label for="nserieSAT" class="col-sm-2 col-form-label"
+              >S@T Serial</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="nserieSAT" class="ml-2 form-control" id="nserieSAT" placeholder="S@T Serial (Não informar em caso de NFCe)">
+              <input
+                type="text"
+                formControlName="nserieSAT"
+                class="ml-2 form-control"
+                id="nserieSAT"
+                placeholder="S@T Serial (Não informar em caso de NFCe)"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="numeroCaixa" class="col-sm-2 col-form-label">Nº Caixa</label>
+            <label for="numeroCaixa" class="col-sm-2 col-form-label"
+              >Nº Caixa</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="numeroCaixa" class="ml-2 form-control" id="numeroCaixa" placeholder="Nº Caixa (Não informar em caso de NFCe)">
+              <input
+                type="text"
+                formControlName="numeroCaixa"
+                class="ml-2 form-control"
+                id="numeroCaixa"
+                placeholder="Nº Caixa (Não informar em caso de NFCe)"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="signAC" class="col-sm-2 col-form-label">Assinatura S@T</label>
+            <label for="signAC" class="col-sm-2 col-form-label"
+              >Assinatura S@T</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="signAC" class="ml-2 form-control" id="signAC" placeholder="Assinatura S@T (Não informar em caso de NFCe)">
+              <input
+                type="text"
+                formControlName="signAC"
+                class="ml-2 form-control"
+                id="signAC"
+                placeholder="Assinatura S@T (Não informar em caso de NFCe)"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="cnpj" class="col-sm-2 col-form-label">CNPJ (sem pontuação)</label>
+            <label for="fone" class="col-sm-2 col-form-label"
+              >Telefone</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="cnpj" class="ml-2 form-control" id="cnpj" placeholder="Informe o CNPJ do emitente (sem pontuação)">
+              <input
+                type="text"
+                formControlName="fone"
+                class="ml-2 form-control"
+                id="fone"
+                placeholder="Telefone da loja para ser exibido no cupom"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="ie" class="col-sm-2 col-form-label">IE (sem pontuação)</label>
-            <div class="col-sm-10">
-              <input type="text" formControlName="ie" class="ml-2 form-control" id="ie" placeholder="Informea IE do emitente (sem pontuação)">
+            <label for="cnpj" class="col-sm-2 col-form-label"
+              >CNPJ (sem pontuação)</label
+            >
+            <div class="col-sm-8">
+              <input
+                type="text"
+                formControlName="cnpj"
+                class="ml-2 form-control"
+                id="cnpj"
+                placeholder="Informe o CNPJ do emitente (sem pontuação)"
+              />
+            </div>
+            <div class="col-sm-2">
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="consultarCNPJ()"
+              >
+                Consultar
+              </button>
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="regimeTributario" class="col-sm-2 col-form-label">regimeTributario</label>
+            <label for="ie" class="col-sm-2 col-form-label"
+              >IE (sem pontuação)</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="regimeTributario" class="ml-2 form-control" id="regimeTributario"
-                placeholder="1 - Simples Nacional | 2 - Simples Nacional | 3 - Regime Normal">
+              <input
+                type="text"
+                formControlName="ie"
+                class="ml-2 form-control"
+                id="ie"
+                placeholder="Informea IE do emitente (sem pontuação)"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="name" class="col-sm-2 col-form-label">Razão Social</label>
+            <label for="regimeTributario" class="col-sm-2 col-form-label"
+              >regimeTributario</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="name" class="ml-2 form-control" id="name" placeholder="">
+              <input
+                type="text"
+                formControlName="regimeTributario"
+                class="ml-2 form-control"
+                id="regimeTributario"
+                placeholder="1 - Simples Nacional | 2 - Simples Nacional | 3 - Regime Normal"
+              />
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label for="name" class="col-sm-2 col-form-label"
+              >Razão Social</label
+            >
+            <div class="col-sm-10">
+              <input
+                type="text"
+                formControlName="name"
+                class="ml-2 form-control"
+                id="name"
+                placeholder=""
+              />
             </div>
           </div>
           <div class="mb-3 row">
             <label for="zipcode" class="col-sm-2 col-form-label">CEP</label>
             <div class="col-sm-10">
-              <input type="text" formControlName="zipcode" class="ml-2 form-control" id="zipcode"
-                placeholder="Informe o CEP sem pontuação">
+              <input
+                type="text"
+                formControlName="zipcode"
+                class="ml-2 form-control"
+                id="zipcode"
+                placeholder="Informe o CEP sem pontuação"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="addressName" class="col-sm-2 col-form-label">Logradouro</label>
+            <label for="addressName" class="col-sm-2 col-form-label"
+              >Logradouro</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="addressName" class="ml-2 form-control" id="addressName"
-                placeholder="">
+              <input
+                type="text"
+                formControlName="addressName"
+                class="ml-2 form-control"
+                id="addressName"
+                placeholder=""
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="addressNumber" class="col-sm-2 col-form-label">Número</label>
+            <label for="addressNumber" class="col-sm-2 col-form-label"
+              >Número</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="addressNumber" class="ml-2 form-control" id="addressNumber"
-                placeholder="">
+              <input
+                type="text"
+                formControlName="addressNumber"
+                class="ml-2 form-control"
+                id="addressNumber"
+                placeholder=""
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="addressCpl" class="col-sm-2 col-form-label">Complemento</label>
+            <label for="addressCpl" class="col-sm-2 col-form-label"
+              >Complemento</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="addressCpl" class="ml-2 form-control" id="addressCpl" placeholder="">
+              <input
+                type="text"
+                formControlName="addressCpl"
+                class="ml-2 form-control"
+                id="addressCpl"
+                placeholder=""
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="addressNeiborhood" class="col-sm-2 col-form-label">Bairro</label>
+            <label for="addressNeiborhood" class="col-sm-2 col-form-label"
+              >Bairro</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="addressNeiborhood" class="ml-2 form-control" id="addressNeiborhood"
-                placeholder="Bairro do Emitente">
+              <input
+                type="text"
+                formControlName="addressNeiborhood"
+                class="ml-2 form-control"
+                id="addressNeiborhood"
+                placeholder="Bairro do Emitente"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="addressCity" class="col-sm-2 col-form-label">Cidade</label>
+            <label for="addressCity" class="col-sm-2 col-form-label"
+              >Cidade</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="addressCity" class="ml-2 form-control" id="addressCity"
-                placeholder="Cidade do Emitente">
+              <input
+                type="text"
+                formControlName="addressCity"
+                class="ml-2 form-control"
+                id="addressCity"
+                placeholder="Cidade do Emitente"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="addressCityCode" class="col-sm-2 col-form-label">Código da Cidade</label>
+            <label for="addressCityCode" class="col-sm-2 col-form-label"
+              >Código da Cidade</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="addressCityCode" class="ml-2 form-control" id="addressCityCode"
-                placeholder="Código IBGE do município">
+              <input
+                type="text"
+                formControlName="addressCityCode"
+                class="ml-2 form-control"
+                id="addressCityCode"
+                placeholder="Código IBGE do município"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="addressState" class="col-sm-2 col-form-label">Estado</label>
+            <label for="addressState" class="col-sm-2 col-form-label"
+              >Estado</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="addressState" class="ml-2 form-control" id="addressState" placeholder="UF">
+              <input
+                type="text"
+                formControlName="addressState"
+                class="ml-2 form-control"
+                id="addressState"
+                placeholder="UF"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="codeUf" class="col-sm-2 col-form-label">Código da UF</label>
+            <label for="codeUf" class="col-sm-2 col-form-label"
+              >Código da UF</label
+            >
             <div class="col-sm-10">
-              <input type="text" formControlName="codeUf" class="ml-2 form-control" id="codeUf" placeholder="Código IBGE da UF ">
+              <input
+                type="text"
+                formControlName="codeUf"
+                class="ml-2 form-control"
+                id="codeUf"
+                placeholder="Código IBGE da UF "
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="errorAsSuccess" class="col-sm-2 col-form-label">Considerar ERRO 500 como sucesso?</label>
+            <label for="errorAsSuccess" class="col-sm-2 col-form-label"
+              >Considerar ERRO 500 como sucesso?</label
+            >
             <div class="col-sm-10">
-              <input type="checkbox" formControlName="errorAsSuccess" class="ml-2 form-check-input" id="errorAsSuccess">
+              <input
+                type="checkbox"
+                formControlName="errorAsSuccess"
+                class="ml-2 form-check-input"
+                id="errorAsSuccess"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="onlyMoney" class="col-sm-2 col-form-label">Controlar apenas Dinheiro?</label>
+            <label for="onlyMoney" class="col-sm-2 col-form-label"
+              >Controlar apenas Dinheiro?</label
+            >
             <div class="col-sm-10">
-              <input type="checkbox" formControlName="onlyMoney" class="ml-2 form-check-input" id="onlyMoney">
+              <input
+                type="checkbox"
+                formControlName="onlyMoney"
+                class="ml-2 form-check-input"
+                id="onlyMoney"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="ignoreCpf" class="col-sm-2 col-form-label">Ignorar Cpf ou Cnpj?</label>
+            <label for="ignoreCpf" class="col-sm-2 col-form-label"
+              >Ignorar Cpf ou Cnpj?</label
+            >
             <div class="col-sm-10">
-              <input type="checkbox" formControlName="ignoreCpf" class="ml-2 form-check-input" id="ignoreCpf">
+              <input
+                type="checkbox"
+                formControlName="ignoreCpf"
+                class="ml-2 form-check-input"
+                id="ignoreCpf"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="emitirL" class="col-sm-2 col-form-label">Emitir Litro?</label>
+            <label for="emitirL" class="col-sm-2 col-form-label"
+              >Emitir Litro?</label
+            >
             <div class="col-sm-10">
-              <input type="checkbox" formControlName="emitirL" class="ml-2 form-check-input" id="emitirL">
+              <input
+                type="checkbox"
+                formControlName="emitirL"
+                class="ml-2 form-check-input"
+                id="emitirL"
+              />
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="percentS" class="col-sm-2 col-form-label">Percentual Sim {{frmGroup.controls['percentS'].value}}%</label>
+            <label for="controleEstoque" class="col-sm-2 col-form-label"
+              >Controle Estoque?</label
+            >
             <div class="col-sm-10">
-              <input type="range" formControlName="percentS" class="ml-2 form-range" id="percentS" min="0" max="100" step="1">
+              <input
+                type="checkbox"
+                formControlName="controleEstoque"
+                class="ml-2 form-check-input"
+                id="emitirL"
+              />
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label for="percentS" class="col-sm-2 col-form-label"
+              >Percentual Sim {{ frmGroup.controls["percentS"].value }}%</label
+            >
+            <div class="col-sm-10">
+              <input
+                type="range"
+                formControlName="percentS"
+                class="ml-2 form-range"
+                id="percentS"
+                min="0"
+                max="100"
+                step="1"
+              />
             </div>
           </div>
         </div>
         <div class="card-footer">
-          <button type="button" class="btn btn-primary btn-lg float-end" tabindex="0" (click)="onSubmit()">Salvar</button>
+          <button
+            type="button"
+            class="btn btn-primary btn-lg float-end"
+            tabindex="0"
+            (click)="onSubmit()"
+          >
+            Salvar
+          </button>
         </div>
       </div>
     </form>

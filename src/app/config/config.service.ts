@@ -11,10 +11,14 @@ export class ConfigService {
     ) { }
 
     loadConfig() {
-        this.getConfigService.execute().subscribe({
+        this.getConfig().subscribe({
             next: (data) => {
                 this.config.next(data.item);
             }
         });
+    }
+
+    getConfig() {
+        return this.getConfigService.execute();
     }
 }
