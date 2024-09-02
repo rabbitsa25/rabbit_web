@@ -87,7 +87,7 @@ export class ProdutosComponent implements OnInit {
       showCancelButton: true,
       confirmButtonText: 'Sim',
       cancelButtonText: 'Cancelar',
-    }).then((result) => {
+    }).then((result: any) => {
       console.log(result);
 
       if (result.isConfirmed) {
@@ -115,7 +115,7 @@ export class ProdutosComponent implements OnInit {
       showCancelButton: true,
       confirmButtonText: 'Sim',
       cancelButtonText: 'Cancelar',
-    }).then((result) => {
+    }).then((result: any) => {
       if (result.isConfirmed) {
         this.productService
           .decrementBalance(id, this.parseStringToFloat(amount))

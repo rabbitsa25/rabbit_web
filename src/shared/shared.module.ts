@@ -3,7 +3,6 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import { NgxMaskModule } from 'ngx-mask';
 
 
 @NgModule({
@@ -12,10 +11,7 @@ import { NgxMaskModule } from 'ngx-mask';
     FormsModule,
     BrowserModule,
     HttpClientModule,
-    CommonModule,
-    NgxMaskModule.forRoot({
-      validation: false,
-    })
+    CommonModule
   ],
   exports: [
     BrowserModule,
@@ -23,7 +19,6 @@ import { NgxMaskModule } from 'ngx-mask';
     FormsModule,
     HttpClientModule,
     CommonModule,
-    NgxMaskModule,
   ],
   declarations: [],
   providers: [],
