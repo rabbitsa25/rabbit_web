@@ -11,6 +11,7 @@ exports: [],
 declarations: [
     HomeComponent
 ],
-providers: [],
+providers: [
+],
 })
 export class HomeModule {}

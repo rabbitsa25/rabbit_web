@@ -4,6 +4,8 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgxMaskModule } from 'ngx-mask';
+
+
 @NgModule({
   imports: [
     ReactiveFormsModule,
@@ -13,7 +15,7 @@ import { NgxMaskModule } from 'ngx-mask';
     CommonModule,
     NgxMaskModule.forRoot({
       validation: false,
-    }),
+    })
   ],
   exports: [
     BrowserModule,
