@@ -19,4 +19,13 @@ export class VendaService {
       })
     );
   }
+  async downloadVendas(dtInit: string, dtFim: string) {
+    return await this.getVendaByIntervalService.download(dtInit, dtFim);
+  }
+  async downloadItems(dtInit: string, dtFim: string) {
+    return await this.getVendaByIntervalService.downloadItems(dtInit, dtFim);
+  }
+  async downloadPagamentos(dtInit: string, dtFim: string) {
+    return await this.getVendaByIntervalService.downloadPagamentos(dtInit, dtFim);
+  }
 }

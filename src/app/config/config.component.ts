@@ -9,8 +9,6 @@ import { Subscription } from 'rxjs/internal/Subscription';
 import { ConfigService } from './config.service';
 import { SetConfigService } from './usercases/set-config.service';
 import Swal from 'sweetalert2';
-import { catchError, map } from 'rxjs/operators';
-import { of } from 'rxjs';
 import { CnpjService } from './usercases/cnpj.service';
 
 @Component({
@@ -21,7 +19,35 @@ import { CnpjService } from './usercases/cnpj.service';
 export class ConfigComponent implements OnInit, OnDestroy {
   public frmGroup: UntypedFormGroup;
   sub: Subscription | null = null;
-  title = 'SMART PROXY';
+  pagamentos = [
+    { id: '01', label: 'Dinheiro', selecionado: false },
+    { id: '02', label: 'Cheque', selecionado: false },
+    { id: '03', label: 'Cartão de Crédito', selecionado: false },
+    { id: '04', label: 'Cartão de Débito', selecionado: false },
+    { id: '05', label: 'Crédito Loja', selecionado: false },
+    { id: '10', label: 'Vale Alimentação', selecionado: false },
+    { id: '11', label: 'Vale Refeição', selecionado: false },
+    { id: '12', label: 'Vale Presente', selecionado: false },
+    { id: '13', label: 'Vale Combustível', selecionado: false },
+    { id: '15', label: 'Boleto Bancário', selecionado: false },
+    { id: '16', label: 'Depósito Bancário', selecionado: false },
+    { id: '17', label: 'Pagamento Instantâneo(PIX)', selecionado: false },
+    {
+      id: '18',
+      label: 'Transferência bancária, Carteira Digital',
+      selecionado: false,
+    },
+    {
+      id: '19',
+      label: 'Programa de fidelidade, Cashback, Crédito Virtual',
+      selecionado: false,
+    },
+    { id: '90', label: 'Sem pagamento', selecionado: false },
+    { id: '99', label: 'Outros', selecionado: false },
+  ];
+
+  resultadoPagamentos: string = '';
+
   constructor(
     private readonly fb: UntypedFormBuilder,
     private readonly configService: ConfigService,
@@ -121,6 +147,9 @@ export class ConfigComponent implements OnInit, OnDestroy {
           return;
         }
         this.frmGroup.patchValue(data);
+        console.log('Pagamentos:', data.pagamentos);
+
+        this.pagamentos = data.pagamentos;
       },
     });
     this.configService.loadConfig();
@@ -128,6 +157,7 @@ export class ConfigComponent implements OnInit, OnDestroy {
   onSubmit() {
     const body = this.frmGroup.value;
     body.tipoAmbiente = '1';
+    body.pagamentos = JSON.stringify(this.pagamentos);
     this.setConfigService.execute(body).subscribe({
       next: (data) => {
         this.configService.config.next(data.item);
@@ -166,12 +196,18 @@ export class ConfigComponent implements OnInit, OnDestroy {
             zipcode: data.cep?.replace(/\D/g, ''),
             addressName: data.logradouro?.toUpperCase(),
             addressNumber: data.numero,
-            addressCpl: data.complemento?.toUpperCase() || data.viacep?.complemento?.toUpperCase(),
-            addressNeiborhood: data.viacep?.bairro?.toUpperCase() || data.bairro?.toUpperCase(),
-            addressCity: data.viacep?.localidade?.toUpperCase() || data.municipio?.toUpperCase(),
+            addressCpl:
+              data.complemento?.toUpperCase() ||
+              data.viacep?.complemento?.toUpperCase(),
+            addressNeiborhood:
+              data.viacep?.bairro?.toUpperCase() || data.bairro?.toUpperCase(),
+            addressCity:
+              data.viacep?.localidade?.toUpperCase() ||
+              data.municipio?.toUpperCase(),
             addressCityCode: data.viacep?.ibge,
-            addressState: data.viacep?.uf?.toUpperCase() || data.uf?.toUpperCase(),
-            codeUf: data.viacep?.ibge?.substring(0, 2)
+            addressState:
+              data.viacep?.uf?.toUpperCase() || data.uf?.toUpperCase(),
+            codeUf: data.viacep?.ibge?.substring(0, 2),
           });
           Swal.fire({
             icon: 'success',
@@ -192,4 +228,49 @@ export class ConfigComponent implements OnInit, OnDestroy {
       });
     }
   }
+  onCheckboxChange(pagamentoId: string, event: Event) {
+    const pagamento = this.pagamentos.find(p => p.id === pagamentoId);
+    if (pagamento) {
+      pagamento.selecionado = (event.target as unknown as HTMLInputElement).checked;
+    }
+  }
 }
+
+/**
+ *
+ *
+ SAT
+01 - Dinheiro
+02 - Cheque
+03 - Cartão de Crédito
+04 - Cartão de Débito
+05 - Crédito Loja
+10 - Vale Alimentação
+11 - Vale Refeição
+12 - Vale Presente
+13 - Vale Combustível
+15=Boleto Bancário
+16=Depósito Bancário
+17=Pagamento Instantâneo(PIX)
+18=Transferência bancária,
+Carteira Digital
+19=Programa de fidelidade,
+Cashback, Crédito Virtual
+90= Sem pagamento
+99 - Outros
+ */
+
+/** NFCe
+ *
+ *  01=Dinheiro
+02=Cheque
+03=Cartão de Crédito
+04=Cartão de Débito
+05=Crédito Loja
+10=Vale Alimentação
+11=Vale Refeição
+12=Vale Presente
+13=Vale Combustível
+99=Outros
+
+ */

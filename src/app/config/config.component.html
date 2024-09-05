@@ -32,7 +32,7 @@
           </div>
           <div class="mb-3 row">
             <label for="nserieSAT" class="col-sm-2 col-form-label"
-              >S@T Serial</label
+              >S&#64;T Serial</label
             >
             <div class="col-sm-10">
               <input
@@ -60,7 +60,7 @@
           </div>
           <div class="mb-3 row">
             <label for="signAC" class="col-sm-2 col-form-label"
-              >Assinatura S@T</label
+              >Assinatura S&#64;T</label
             >
             <div class="col-sm-10">
               <input
@@ -73,9 +73,7 @@
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="fone" class="col-sm-2 col-form-label"
-              >Telefone</label
-            >
+            <label for="fone" class="col-sm-2 col-form-label">Telefone</label>
             <div class="col-sm-10">
               <input
                 type="text"
@@ -276,32 +274,6 @@
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="errorAsSuccess" class="col-sm-2 col-form-label"
-              >Considerar ERRO 500 como sucesso?</label
-            >
-            <div class="col-sm-10">
-              <input
-                type="checkbox"
-                formControlName="errorAsSuccess"
-                class="ml-2 form-check-input"
-                id="errorAsSuccess"
-              />
-            </div>
-          </div>
-          <div class="mb-3 row">
-            <label for="onlyMoney" class="col-sm-2 col-form-label"
-              >Controlar apenas Dinheiro?</label
-            >
-            <div class="col-sm-10">
-              <input
-                type="checkbox"
-                formControlName="onlyMoney"
-                class="ml-2 form-check-input"
-                id="onlyMoney"
-              />
-            </div>
-          </div>
-          <div class="mb-3 row">
             <label for="ignoreCpf" class="col-sm-2 col-form-label"
               >Ignorar Cpf ou Cnpj?</label
             >
@@ -338,6 +310,39 @@
                 class="ml-2 form-check-input"
                 id="emitirL"
               />
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <div ngbDropdown class="d-inline-block">
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                id="dropdownBasic1"
+                ngbDropdownToggle
+              >
+                Selecione os Pagamentos
+              </button>
+              <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+                @for (pagamento of pagamentos; track $index) {
+                <div class="ms-3 form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="dropdownCheck{{ $index }}"
+                    [checked]="pagamento.selecionado"
+                    (change)="
+                      onCheckboxChange(pagamento.id, $event)
+                    "
+                  />
+                  <label
+                    class="form-check-label"
+                    for="dropdownCheck{{ $index }}"
+                  >
+                    {{ pagamento.label }}
+                  </label>
+                </div>
+                }
+              </div>
             </div>
           </div>
           <div class="mb-3 row">

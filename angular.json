@@ -76,10 +76,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "smart-proxy-web:build:production"
+              "buildTarget": "smart-proxy-web:build:production"
             },
             "development": {
-              "browserTarget": "smart-proxy-web:build:development"
+              "buildTarget": "smart-proxy-web:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -87,7 +87,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "smart-proxy-web:build"
+            "buildTarget": "smart-proxy-web:build"
           }
         },
         "test": {

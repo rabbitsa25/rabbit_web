@@ -1,3 +1,5 @@
+import { IEPagamento } from "./e-pagamento";
+
 export interface IConfig {
     flowBaseUrl: string;
     codeUf: number;
@@ -12,4 +14,5 @@ export interface IConfig {
     addressState: string;
     emitirLitro: number;
     controleEstoque: number;
+    pagamentos: IEPagamento[];
 }

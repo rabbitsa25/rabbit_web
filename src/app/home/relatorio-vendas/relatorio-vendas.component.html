@@ -1,0 +1,48 @@
+<div>
+  <div class="container mt-4">
+    <h1>Relatório de Vendas</h1>
+    <div class="row">
+      <div class="mb-3 col">
+        <label for="dtInit" class="col-xs-3 col-sm-auto col-form-label"
+          >Data Inicial:</label
+        >
+        <div class="col-xs-3 col-sm-auto">
+          <input
+            id="dtInit"
+            [(ngModel)]="dtInit"
+            class="form-control"
+            type="date"
+          />
+        </div>
+      </div>
+      <div class="mb-3 col">
+        <label for="dtFim" class="col-xs-3 col-sm-auto col-form-label"
+          >Data Final:</label
+        >
+        <div class="col-xs-3 col-sm-auto">
+          <input
+            id="dtFim"
+            [(ngModel)]="dtFim"
+            class="form-control"
+            type="date"
+          />
+        </div>
+      </div>
+      <div class="mb-3 col align-self-end">
+        <button class="btn btn-primary w-100" (click)="downloadVendas()">
+          Vendas
+        </button>
+      </div>
+      <div class="mb-3 col align-self-end">
+        <button class="btn btn-primary w-100" (click)="downloadItemsVendas()">
+          Produtos
+        </button>
+      </div>
+      <div class="mb-3 col align-self-end">
+        <button class="btn btn-primary w-100" (click)="downloadPagamentos()">
+          Recebimentos
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

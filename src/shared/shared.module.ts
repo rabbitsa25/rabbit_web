@@ -3,7 +3,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-
+import { NgbDropdownModule, NgbHighlight, NgbPaginationModule,  } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   imports: [
@@ -11,9 +11,13 @@ import { BrowserModule } from '@angular/platform-browser';
     FormsModule,
     BrowserModule,
     HttpClientModule,
-    CommonModule
+    CommonModule,
+    NgbPaginationModule,
+    NgbDropdownModule,
   ],
   exports: [
+    NgbDropdownModule,
+    NgbPaginationModule,
     BrowserModule,
     ReactiveFormsModule,
     FormsModule,
@@ -21,6 +25,8 @@ import { BrowserModule } from '@angular/platform-browser';
     CommonModule,
   ],
   declarations: [],
-  providers: [],
+  providers: [
+
+  ],
 })
 export class SharedModule {}
